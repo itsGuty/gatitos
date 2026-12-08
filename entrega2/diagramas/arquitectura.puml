@@ -1,321 +1,161 @@
 @startuml
-
 title Arquitectura de Componentes Unificada — FACTURBINEH
 
-&nbsp;
-
 ' Ajustes de espaciado y líneas rectas
-
 top to bottom direction
-
 skinparam nodesep 90
-
 skinparam ranksep 120
-
 skinparam padding 20
-
 skinparam linetype ortho
-
 skinparam componentStyle uml2
 
-&nbsp;
-
 skinparam component {
-
-&nbsp;&nbsp;&nbsp;&nbsp;BackgroundColor \#1E212B
-
-&nbsp;&nbsp;&nbsp;&nbsp;FontColor \#FFFFFF
-
-&nbsp;&nbsp;&nbsp;&nbsp;BorderColor \#FF7B29
-
-&nbsp;&nbsp;&nbsp;&nbsp;ArrowColor \#FF7B29
-
+    BackgroundColor #1E212B
+    FontColor #FFFFFF
+    BorderColor #FF7B29
+    ArrowColor #FF7B29
 }
-
 skinparam interface {
-
-&nbsp;&nbsp;&nbsp;&nbsp;BackgroundColor \#FF7B29
-
-&nbsp;&nbsp;&nbsp;&nbsp;BorderColor \#1E212B
-
+    BackgroundColor #FF7B29
+    BorderColor #1E212B
 }
-
 skinparam database {
-
-&nbsp;&nbsp;&nbsp;&nbsp;BackgroundColor \#1E212B
-
-&nbsp;&nbsp;&nbsp;&nbsp;FontColor \#FFFFFF
-
-&nbsp;&nbsp;&nbsp;&nbsp;BorderColor \#FF7B29
-
+    BackgroundColor #1E212B
+    FontColor #FFFFFF
+    BorderColor #FF7B29
 }
-
 skinparam node {
-
-&nbsp;&nbsp;&nbsp;&nbsp;BorderColor \#1E212B
-
-&nbsp;&nbsp;&nbsp;&nbsp;FontColor \#1E212B
-
+    BorderColor #1E212B
+    FontColor #1E212B
 }
-
 skinparam package {
-
-&nbsp;&nbsp;&nbsp;&nbsp;BorderColor \#1E212B
-
-&nbsp;&nbsp;&nbsp;&nbsp;FontColor \#1E212B
-
+    BorderColor #1E212B
+    FontColor #1E212B
 }
 
-&nbsp;
-
-' \================= CAPA 1: PRESENTACIÓN \=================
-
+' ================= CAPA 1: PRESENTACIÓN =================
 node "Capa de Presentación" {
-
-&nbsp;&nbsp;&nbsp;&nbsp;\[Panel Web Responsivo (SPA)\] as FE
-
+    [Panel Web Responsivo (SPA)] as FE
 }
 
-&nbsp;
-
-' \================= CAPA 2: SEGURIDAD Y ENTRADA \=================
-
+' ================= CAPA 2: SEGURIDAD Y ENTRADA =================
 node "Capa de Seguridad y Control de Acceso" {
+    interface "IAuth" as IAuth
+    
+    ' Agrupamos explícitamente los componentes de autenticación para que no se partan
+    together {
+        [AuthController] as AuthCtrl
+        [SessionManager] as SessionMgr
+    }
+    
+    [RBACGuard] as RBAC
+    [GlobalExceptionFilter] as ExFilter
 
-&nbsp;&nbsp;&nbsp;&nbsp;interface "IAuth" as IAuth
-
-&nbsp;&nbsp;&nbsp;&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;' Agrupamos explícitamente los componentes de autenticación para que no se partan
-
-&nbsp;&nbsp;&nbsp;&nbsp;together {
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[AuthController\] as AuthCtrl
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[SessionManager\] as SessionMgr
-
-&nbsp;&nbsp;&nbsp;&nbsp;}
-
-&nbsp;&nbsp;&nbsp;&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;\[RBACGuard\] as RBAC
-
-&nbsp;&nbsp;&nbsp;&nbsp;\[GlobalExceptionFilter\] as ExFilter
-
-&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;' Usamos direcciones explícitas (down/right) para mantener el orden visual
-
-&nbsp;&nbsp;&nbsp;&nbsp;IAuth \-down- AuthCtrl
-
-&nbsp;&nbsp;&nbsp;&nbsp;AuthCtrl \-right-\> SessionMgr : Credenciales / Bloqueo
-
-&nbsp;&nbsp;&nbsp;&nbsp;RBAC \-left-\> SessionMgr : Valida sesión y rol\\n(Superadmin, Admin, Operativo)
-
+    ' Usamos direcciones explícitas (down/right) para mantener el orden visual
+    IAuth -down- AuthCtrl
+    AuthCtrl -right-> SessionMgr : Credenciales / Bloqueo
+    RBAC -left-> SessionMgr : Valida sesión y rol\n(Superadmin, Admin, Operativo)
 }
 
-&nbsp;
-
-' \================= CAPA 3: DOMINIO E INTEGRACIONES \=================
-
+' ================= CAPA 3: DOMINIO E INTEGRACIONES =================
 node "Capa de Negocio e Integración" {
+    
+    package "Núcleo de Negocio y Gobierno" {
+        interface "IClientes" as ICliente
+        interface "IFacturación" as IFactura
+        interface "IGobierno" as IGob
+        
+        [Gestor de Clientes, Asignaciones y Tarifas] as GestorCLI
+        [Servicio de Facturación y Presupuestos] as SrvFact
+        [Gestor de Incidencias] as GestorInc
+        [Config. Global y Aprobaciones] as ConfigApr
+        [Generador PDF / ZIP] as GenDocs
+        [Motor Cron Recurrente] as CronJob
 
-&nbsp;&nbsp;&nbsp;&nbsp;
+        ICliente -down- GestorCLI
+        IFactura -down- SrvFact
+        IGob -down- ConfigApr
 
-&nbsp;&nbsp;&nbsp;&nbsp;package "Núcleo de Negocio y Gobierno" {
+        CronJob -right-> SrvFact : Ciclo recurrente
+        GestorCLI -right-> SrvFact : Impacto contable
+        ConfigApr -left-> SrvFact : Entidad Emisora, Periodo y Excepciones
+        SrvFact -down-> GenDocs : Emite documento
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface "IClientes" as ICliente
+        ' [NUEVO] Relación Incidencia <-> Cliente y Factura
+        GestorInc --> GestorCLI : Consulta cliente reportante
+        GestorInc --> SrvFact : Vincula factura afectada
+    }
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface "IFacturación" as IFactura
+    package "Integraciones y Observabilidad" {
+        interface "INotifier" as INotif
+        interface "IPayment" as IPay
+        interface "IAudit" as IAudit
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface "IGobierno" as IGob
+        [Webhooks (/webhooks/*)] as WebhookCtrl
+        [Adaptador Pagos y Banca\n(Stripe / Revolut / Transf.)] as PayAdp
+        [Gestor de Notificaciones\n(Plantillas y Envíos)] as GestorNotif
+        [Adaptador Comunicaciones\n(Email / WhatsApp)] as NotifAdp
+        [Fachada Exportación Gestoría] as GestoriaFac
+        [AuditService] as AuditSvc
+        [TechnicalLogger] as TechLog
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Gestor de Clientes, Asignaciones y Tarifas\] as GestorCLI
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Servicio de Facturación y Presupuestos\] as SrvFact
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Gestor de Incidencias\] as GestorInc
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Config. Global y Aprobaciones\] as ConfigApr
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Generador PDF / ZIP\] as GenDocs
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Motor Cron Recurrente\] as CronJob
-
-&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ICliente \-down- GestorCLI
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IFactura \-down- SrvFact
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IGob \-down- ConfigApr
-
-&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CronJob \-right-\> SrvFact : Ciclo recurrente
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GestorCLI \-right-\> SrvFact : Impacto contable
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ConfigApr \-left-\> SrvFact : Entidad Emisora, Periodo y Excepciones
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SrvFact \-down-\> GenDocs : Emite documento
-
-&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' \[NUEVO\] Relación Incidencia \<-\> Cliente y Factura
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GestorInc \--\> GestorCLI : Consulta cliente reportante
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GestorInc \--\> SrvFact : Vincula factura afectada
-
-&nbsp;&nbsp;&nbsp;&nbsp;}
-
-&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;package "Integraciones y Observabilidad" {
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface "INotifier" as INotif
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface "IPayment" as IPay
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface "IAudit" as IAudit
-
-&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Webhooks (/webhooks/\*)\] as WebhookCtrl
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Adaptador Pagos y Banca\\n(Stripe / Revolut / Transf.)\] as PayAdp
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Gestor de Notificaciones\\n(Plantillas y Envíos)\] as GestorNotif
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Adaptador Comunicaciones\\n(Email / WhatsApp)\] as NotifAdp
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[Fachada Exportación Gestoría\] as GestoriaFac
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[AuditService\] as AuditSvc
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\[TechnicalLogger\] as TechLog
-
-&nbsp;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IPay \-down- PayAdp
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INotif \-down- NotifAdp
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GestorNotif \-down-\> INotif : Despacha mensaje
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IAudit \-down- AuditSvc
-
-&nbsp;&nbsp;&nbsp;&nbsp;}
-
+        IPay -down- PayAdp
+        INotif -down- NotifAdp
+        GestorNotif -down-> INotif : Despacha mensaje
+        IAudit -down- AuditSvc
+    }
 }
 
-&nbsp;
-
-' \================= CAPA 4: PERSISTENCIA \=================
-
+' ================= CAPA 4: PERSISTENCIA =================
 database "Capa de Persistencia" {
-
-&nbsp;&nbsp;&nbsp;&nbsp;\[PostgreSQL\\n(Negocio, Usuarios y Registro Auditoría)\] as DB
-
-&nbsp;&nbsp;&nbsp;&nbsp;\[Almacenamiento Privado\\n(PDFs y ZIPs)\] as Storage
-
-&nbsp;&nbsp;&nbsp;&nbsp;\[Ficheros Log Técnico\] as LogFiles
-
+    [PostgreSQL\n(Negocio, Usuarios y Registro Auditoría)] as DB
+    [Almacenamiento Privado\n(PDFs y ZIPs)] as Storage
+    [Ficheros Log Técnico] as LogFiles
 }
 
-&nbsp;
-
-' \================= CONEXIONES ENTRE CAPAS \=================
-
+' ================= CONEXIONES ENTRE CAPAS =================
 ' Entrada y Seguridad
-
-FE \-down-\> IAuth : Login / Logout
-
-FE \-down-\> RBAC : Peticiones API (JWT)
-
-&nbsp;
+FE -down-> IAuth : Login / Logout
+FE -down-> RBAC : Peticiones API (JWT)
 
 ' Autorización hacia Negocio
-
-RBAC \-down-\> ICliente : Autorizado
-
-RBAC \-down-\> IFactura : Autorizado
-
-RBAC \-down-\> IGob : Autorizado
-
-RBAC \-down-\> GestorInc : Autorizado
-
-RBAC \-down-\> GestoriaFac : Exportar ZIP
-
-&nbsp;
+RBAC -down-> ICliente : Autorizado
+RBAC -down-> IFactura : Autorizado
+RBAC -down-> IGob : Autorizado
+RBAC -down-> GestorInc : Autorizado
+RBAC -down-> GestoriaFac : Exportar ZIP
 
 ' Flujos de Negocio e Integración
+GestoriaFac -down-> GenDocs : Empaquetado masivo
+SrvFact --> GestorNotif : Solicita envío factura
+GestorInc --> GestorNotif : Pausa recordatorios cobro
+WebhookCtrl --> SrvFact : Concilia MovimientoPago (HMAC)
+PayAdp -up-|> IPay
 
-GestoriaFac \-down-\> GenDocs : Empaquetado masivo
-
-SrvFact \--\> GestorNotif : Solicita envío factura
-
-GestorInc \--\> GestorNotif : Pausa recordatorios cobro
-
-WebhookCtrl \--\> SrvFact : Concilia MovimientoPago (HMAC)
-
-PayAdp \-up-\|\> IPay
-
-&nbsp;
-
-' \[NUEVO\] Notificación \<-\> Cliente (Contactos) y Factura \<-\> IPayment
-
-GestorNotif \--\> GestorCLI : Obtiene contacto y canales
-
-SrvFact \--\> IPay : Gestiona / consulta cobros
-
-&nbsp;
+' [NUEVO] Notificación <-> Cliente (Contactos) y Factura <-> IPayment
+GestorNotif --> GestorCLI : Obtiene contacto y canales
+SrvFact --> IPay : Gestiona / consulta cobros
 
 ' Auditoría y Errores
+GestorCLI --> IAudit : Evento cliente
+SrvFact --> IAudit : Evento factura / ppto.
+ConfigApr --> IAudit : Evento solicitud / config.
+WebhookCtrl --> IAudit : Evento pago
+' [NUEVO] Auditoría de Incidencias
+GestorInc --> IAudit : Evento incidencia
 
-GestorCLI \--\> IAudit : Evento cliente
-
-SrvFact \--\> IAudit : Evento factura / ppto.
-
-ConfigApr \--\> IAudit : Evento solicitud / config.
-
-WebhookCtrl \--\> IAudit : Evento pago
-
-' \[NUEVO\] Auditoría de Incidencias
-
-GestorInc \--\> IAudit : Evento incidencia
-
-&nbsp;
-
-SrvFact ..\> ExFilter : Excepciones
-
-ExFilter \--\> TechLog : Stack trace \+ ID de error
-
-&nbsp;
+SrvFact ..> ExFilter : Excepciones
+ExFilter --> TechLog : Stack trace + ID de error
 
 ' Persistencia explícita
+SessionMgr -down-> DB 
+GestorCLI -down-> DB 
+SrvFact -down-> DB 
+GestorInc -down-> DB 
+ConfigApr -down-> DB 
+GestorNotif -down-> DB 
+AuditSvc -down-> DB 
 
-SessionMgr \-down-\> DB&nbsp;
-
-GestorCLI \-down-\> DB&nbsp;
-
-SrvFact \-down-\> DB&nbsp;
-
-GestorInc \-down-\> DB&nbsp;
-
-ConfigApr \-down-\> DB&nbsp;
-
-GestorNotif \-down-\> DB&nbsp;
-
-AuditSvc \-down-\> DB&nbsp;
-
-&nbsp;
-
-GenDocs \-down-\> Storage : Guarda archivos
-
-TechLog \-down-\> LogFiles : Escribe trazas
-
+GenDocs -down-> Storage : Guarda archivos
+TechLog -down-> LogFiles : Escribe trazas
 @enduml

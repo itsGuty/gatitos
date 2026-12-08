@@ -6,8 +6,6 @@
 **Fecha:** 27/11/2026  
 **Repositorio:** [\[GATITOS\]](https://github.com/itsGuty/gatitos/)
 
-
-
 **Nota: Las documentaciones están en archivos separados, ya que romperían el formato del archivo por completo si los insertamos directamente aquí.**
 
 ## 1. Introducción y alcance
@@ -798,9 +796,9 @@ else Token inválido, expirado o rol insuficiente
     deactivate RBAC
 end
 @enduml
+```
 
-```plantuml```
-
+```plantuml
 @startuml
 title CU-01: Iniciar Sesión en la Plataforma
 autonumber
@@ -877,7 +875,9 @@ else Credenciales incorrectas o cuenta bloqueada
     deactivate FE
 end
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-02: Recuperar y Restablecer Contraseña
 autonumber
@@ -962,7 +962,9 @@ else Token inválido o expirado
     deactivate FE
 end
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-03: Gestión de Usuarios y Roles
 autonumber
@@ -1031,7 +1033,9 @@ deactivate RBAC
 FE --> Admin : mostrarConfirmacionUsuario()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-04: Asignación y Delegación Temporal de Clientes
 autonumber
@@ -1094,7 +1098,9 @@ deactivate RBAC
 FE --> Admin : actualizarCarteraClientes()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-05: Alta de Nuevo Cliente y Registro Comercial
 autonumber
@@ -1187,7 +1193,9 @@ else NIF duplicado o datos inválidos
     deactivate FE
 end
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-06: Gestión de Contactos e Información Fiscal
 autonumber
@@ -1265,7 +1273,9 @@ else Conflicto de email o NIF
     deactivate FE
 end
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-07: Pausa Temporal y Reactivación de Suscripción
 autonumber
@@ -1340,7 +1350,9 @@ deactivate RBAC
 FE --> Admin : actualizarEstadoEnUI()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-08: Tramitar Baja Comercial y Anonimización
 autonumber
@@ -1434,7 +1446,9 @@ else Sin deudas pendientes
     deactivate FE
 end
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-09: Fusión y Control de Clientes Duplicados
 autonumber
@@ -1508,7 +1522,9 @@ deactivate RBAC
 FE --> Admin : recargarFichaClienteDestino(destinoId)
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-10: Revisión Anual y Cambio de Rango de Facturación
 autonumber
@@ -1587,7 +1603,9 @@ deactivate AuditSvc
 SrvFact --> Cron : procesoCompletado: Boolean
 deactivate SrvFact
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-11: Solicitud y Aprobación de Excepciones Comerciales
 autonumber
@@ -1699,7 +1717,9 @@ deactivate RBAC
 FE --> Admin : mostrarConfirmacionResolucion()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-12: Generación Automática de Facturas Recurrentes
 autonumber
@@ -1809,7 +1829,9 @@ deactivate AuditSvc
 SrvFact --> Cron : loteFinalizado: Boolean
 deactivate SrvFact
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-13: Emisión de Facturas Puntuales y Presupuestos
 autonumber
@@ -1919,7 +1941,9 @@ else Excepción técnica o de dominio
     deactivate FE
 end
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-14: Modificación y Rectificación de Facturas
 autonumber
@@ -2017,7 +2041,9 @@ deactivate RBAC
 FE --> Admin : mostrarConfirmacionFactura()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-15: Consulta, Descarga y Exportación de Facturas
 autonumber
@@ -2117,7 +2143,9 @@ deactivate RBAC
 FE --> Op : iniciarDescargaNavegador()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-16: Integración y Conciliación de Pagos
 autonumber
@@ -2216,7 +2244,9 @@ deactivate RBAC
 FE --> Admin : actualizarListadoFacturas()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-17: Tramitar Perdón de Deudas y Gestión de Impagos
 autonumber
@@ -2301,7 +2331,9 @@ deactivate RBAC
 FE --> Admin : mostrarConfirmacionPerdonDeuda()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-18: Gestión de Incidencias de Clientes y Facturas
 autonumber
@@ -2446,7 +2478,9 @@ deactivate RBAC
 FE --> Op : actualizarPanelIncidencias()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-19: Gestión de Plantillas de Notificación
 autonumber
@@ -2519,7 +2553,9 @@ deactivate RBAC
 FE --> Admin : mostrarConfirmacionGuardado()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-20: Envío de Recordatorios de Pago e Impago
 autonumber
@@ -2602,7 +2638,9 @@ deactivate AuditSvc
 SrvFact --> Cron : resumenEnvios: ResumenDTO
 deactivate SrvFact
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-21: Visualización de Dashboards e Indicadores
 autonumber
@@ -2667,7 +2705,9 @@ FE -> FE : renderizarGraficosEIndicadores()
 FE --> Admin : mostrarDashboardEjecutivo()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-22: Generación de Informes y Paquetes para Gestoría
 autonumber
@@ -2725,7 +2765,9 @@ deactivate RBAC
 FE --> Admin : descargarZIP("Gestoria_Q" + trimestre + "_" + anio + ".zip")
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-23: Configuración Parámetros Globales del Sistema
 autonumber
@@ -2788,7 +2830,9 @@ deactivate RBAC
 FE --> Superadmin : mostrarConfirmacionGlobal()
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-24: Consulta de Registros de Auditoría
 autonumber
@@ -2846,7 +2890,9 @@ deactivate RBAC
 FE --> Superadmin : mostrarTablaTrazabilidad(registros)
 deactivate FE
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-25: Integración API Externa (Consultas Autorizadas JWT)
 autonumber
@@ -2921,7 +2967,9 @@ else Token inválido o sin permisos
     deactivate RBAC
 end
 @enduml
+```
 
+```plantuml
 @startuml
 title CU-26: Cierre de Periodos Fiscales y Archivo de Cierre
 autonumber
@@ -3009,17 +3057,185 @@ deactivate RBAC
 FE --> Superadmin : mostrarConfirmacionCierrePeriodo()
 deactivate FE
 @enduml
-
-
-
 ```
+
+
 
 ## 6. Arquitectura y componentes
 
 Insertad el diagrama exportado de `diagramas/arquitectura.puml` y la explicación de `documentacion/arquitectura.md`.
 
+```plantuml
+@startuml
+title Arquitectura de Componentes Unificada — FACTURBINEH
+
+' Ajustes de espaciado y líneas rectas
+top to bottom direction
+skinparam nodesep 90
+skinparam ranksep 120
+skinparam padding 20
+skinparam linetype ortho
+skinparam componentStyle uml2
+
+skinparam component {
+    BackgroundColor #1E212B
+    FontColor #FFFFFF
+    BorderColor #FF7B29
+    ArrowColor #FF7B29
+}
+skinparam interface {
+    BackgroundColor #FF7B29
+    BorderColor #1E212B
+}
+skinparam database {
+    BackgroundColor #1E212B
+    FontColor #FFFFFF
+    BorderColor #FF7B29
+}
+skinparam node {
+    BorderColor #1E212B
+    FontColor #1E212B
+}
+skinparam package {
+    BorderColor #1E212B
+    FontColor #1E212B
+}
+
+' ================= CAPA 1: PRESENTACIÓN =================
+node "Capa de Presentación" {
+    [Panel Web Responsivo (SPA)] as FE
+}
+
+' ================= CAPA 2: SEGURIDAD Y ENTRADA =================
+node "Capa de Seguridad y Control de Acceso" {
+    interface "IAuth" as IAuth
+    
+    ' Agrupamos explícitamente los componentes de autenticación para que no se partan
+    together {
+        [AuthController] as AuthCtrl
+        [SessionManager] as SessionMgr
+    }
+    
+    [RBACGuard] as RBAC
+    [GlobalExceptionFilter] as ExFilter
+
+    ' Usamos direcciones explícitas (down/right) para mantener el orden visual
+    IAuth -down- AuthCtrl
+    AuthCtrl -right-> SessionMgr : Credenciales / Bloqueo
+    RBAC -left-> SessionMgr : Valida sesión y rol\n(Superadmin, Admin, Operativo)
+}
+
+' ================= CAPA 3: DOMINIO E INTEGRACIONES =================
+node "Capa de Negocio e Integración" {
+    
+    package "Núcleo de Negocio y Gobierno" {
+        interface "IClientes" as ICliente
+        interface "IFacturación" as IFactura
+        interface "IGobierno" as IGob
+        
+        [Gestor de Clientes, Asignaciones y Tarifas] as GestorCLI
+        [Servicio de Facturación y Presupuestos] as SrvFact
+        [Gestor de Incidencias] as GestorInc
+        [Config. Global y Aprobaciones] as ConfigApr
+        [Generador PDF / ZIP] as GenDocs
+        [Motor Cron Recurrente] as CronJob
+
+        ICliente -down- GestorCLI
+        IFactura -down- SrvFact
+        IGob -down- ConfigApr
+
+        CronJob -right-> SrvFact : Ciclo recurrente
+        GestorCLI -right-> SrvFact : Impacto contable
+        ConfigApr -left-> SrvFact : Entidad Emisora, Periodo y Excepciones
+        SrvFact -down-> GenDocs : Emite documento
+
+        ' [NUEVO] Relación Incidencia <-> Cliente y Factura
+        GestorInc --> GestorCLI : Consulta cliente reportante
+        GestorInc --> SrvFact : Vincula factura afectada
+    }
+
+    package "Integraciones y Observabilidad" {
+        interface "INotifier" as INotif
+        interface "IPayment" as IPay
+        interface "IAudit" as IAudit
+
+        [Webhooks (/webhooks/*)] as WebhookCtrl
+        [Adaptador Pagos y Banca\n(Stripe / Revolut / Transf.)] as PayAdp
+        [Gestor de Notificaciones\n(Plantillas y Envíos)] as GestorNotif
+        [Adaptador Comunicaciones\n(Email / WhatsApp)] as NotifAdp
+        [Fachada Exportación Gestoría] as GestoriaFac
+        [AuditService] as AuditSvc
+        [TechnicalLogger] as TechLog
+
+        IPay -down- PayAdp
+        INotif -down- NotifAdp
+        GestorNotif -down-> INotif : Despacha mensaje
+        IAudit -down- AuditSvc
+    }
+}
+
+' ================= CAPA 4: PERSISTENCIA =================
+database "Capa de Persistencia" {
+    [PostgreSQL\n(Negocio, Usuarios y Registro Auditoría)] as DB
+    [Almacenamiento Privado\n(PDFs y ZIPs)] as Storage
+    [Ficheros Log Técnico] as LogFiles
+}
+
+' ================= CONEXIONES ENTRE CAPAS =================
+' Entrada y Seguridad
+FE -down-> IAuth : Login / Logout
+FE -down-> RBAC : Peticiones API (JWT)
+
+' Autorización hacia Negocio
+RBAC -down-> ICliente : Autorizado
+RBAC -down-> IFactura : Autorizado
+RBAC -down-> IGob : Autorizado
+RBAC -down-> GestorInc : Autorizado
+RBAC -down-> GestoriaFac : Exportar ZIP
+
+' Flujos de Negocio e Integración
+GestoriaFac -down-> GenDocs : Empaquetado masivo
+SrvFact --> GestorNotif : Solicita envío factura
+GestorInc --> GestorNotif : Pausa recordatorios cobro
+WebhookCtrl --> SrvFact : Concilia MovimientoPago (HMAC)
+PayAdp -up-|> IPay
+
+' [NUEVO] Notificación <-> Cliente (Contactos) y Factura <-> IPayment
+GestorNotif --> GestorCLI : Obtiene contacto y canales
+SrvFact --> IPay : Gestiona / consulta cobros
+
+' Auditoría y Errores
+GestorCLI --> IAudit : Evento cliente
+SrvFact --> IAudit : Evento factura / ppto.
+ConfigApr --> IAudit : Evento solicitud / config.
+WebhookCtrl --> IAudit : Evento pago
+' [NUEVO] Auditoría de Incidencias
+GestorInc --> IAudit : Evento incidencia
+
+SrvFact ..> ExFilter : Excepciones
+ExFilter --> TechLog : Stack trace + ID de error
+
+' Persistencia explícita
+SessionMgr -down-> DB 
+GestorCLI -down-> DB 
+SrvFact -down-> DB 
+GestorInc -down-> DB 
+ConfigApr -down-> DB 
+GestorNotif -down-> DB 
+AuditSvc -down-> DB 
+
+GenDocs -down-> Storage : Guarda archivos
+TechLog -down-> LogFiles : Escribe trazas
+@enduml
+
+```
+
 ## 7. Informe Scrum
 
 Incorporad el contenido cumplimentado de `informe_scrum.md`, junto con las capturas reales del tablero y las evidencias exigidas.
+
+![Descripción de la imagen](evidencias/sprint1.png)![Descripción de la imagen](evidencias/sprint2.png)
+
+![Descripción de la imagen](evidencias/sprint3.png)
 
 ## 8. Conclusiones y referencias (si proceden)
