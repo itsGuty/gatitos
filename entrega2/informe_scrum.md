@@ -26,6 +26,14 @@
 
 Añadir **capturas reales legibles** del estado del tablero en Sprint Planning y Sprint Retrospective. Copiar las imágenes a `entrega2/evidencias/` y enlazarlas así (descomentar con archivos existentes):
 
+
+
+![Descripción de la imagen](evidencias/sprint1.png)![Descripción de la imagen](evidencias/sprint2.png)
+
+![Descripción de la imagen](evidencias/sprint3.png)
+
+## 
+
 <!-- ![Tablero en Sprint Planning](evidencias/sprint-planning.png) -->
 
 <!-- ![Tablero en Sprint Retrospective](evidencias/sprint-retrospective.png) -->
