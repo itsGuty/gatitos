@@ -23,11 +23,9 @@
 
 **Tablero:** [URL al tablero](https://github.com/users/itsGuty/projects/2/views/1).
 
-Añadir **capturas reales legibles** del estado del tablero en Sprint Planning y Sprint Retrospective. Copiar las imágenes a `entrega3/evidencias/` y enlazarlas así (descomentar con archivos existentes):
+![Sprint 1](../evidencias/sprint1.jpeg)![Sprint 1_2](../evidencias/sprint1_2.jpeg)
 
-![Sprint 1](evidencias/sprint1.jpeg)![Sprint 1_2](evidencias/sprint1_2.jpeg)
-
-![Sprint 2](evidencias/sprint2.jpeg)![Sprint 2](evidencias/sprint2_1.jpeg)
+![Sprint 2](../evidencias/sprint2.jpeg)![Sprint 2](../evidencias/sprint2_1.jpeg)
 
 ## 
 

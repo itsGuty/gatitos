@@ -1,0 +1,120 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    background: #f7f5fa;
+  }
+
+  body {
+    min-width: 320px;
+    color: #1e212b;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      color 0.15s ease,
+      opacity 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #7c39ea;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .data-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .data-table thead {
+    background: #f8fafc;
+  }
+
+  .data-table th {
+    padding: 11px 14px;
+    text-align: left;
+    color: #64748b;
+    font-size: 9px;
+    line-height: 1rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  .data-table td {
+    padding: 12px 14px;
+    color: #475569;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+  }
+
+  .data-table tbody tr {
+    background: white;
+    transition: background 0.12s ease;
+  }
+
+  .data-table tbody tr:hover {
+    background: #fffaf6;
+  }
+
+  .data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .input-sm {
+    height: 36px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 11px;
+    outline: none;
+    background: white;
+  }
+
+  .input-sm:focus {
+    border-color: #7c39ea;
+    box-shadow: 0 0 0 3px #f5f3ff;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+@media (max-width: 640px) {
+  .data-table th,
+  .data-table td {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
