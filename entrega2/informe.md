@@ -14,7 +14,7 @@ En esta entrega hemos diseñado los diagramas de clases, arquitectura, secuencia
 
 ## 2. Actualizaciones de la Entrega 1
 
-Incorporad un resumen y el contenido pertinente de `cambios_entrega1.md`. Indicad qué requisitos o casos de uso cambiaron y por qué. El informe completo actualizado de Entrega 1 se entrega en un PDF separado.
+
 
 ## 3. Modelo físico de datos (Entidad–Relación)
 
@@ -3063,7 +3063,6 @@ deactivate FE
 
 ## 6. Arquitectura y componentes
 
-Insertad el diagrama exportado de `diagramas/arquitectura.puml` y la explicación de `documentacion/arquitectura.md`.
 
 ```plantuml
 @startuml
@@ -3232,7 +3231,6 @@ TechLog -down-> LogFiles : Escribe trazas
 
 ## 7. Informe Scrum
 
-Incorporad el contenido cumplimentado de `informe_scrum.md`, junto con las capturas reales del tablero y las evidencias exigidas.
 
 ![Descripción de la imagen](evidencias/sprint1.png)![Descripción de la imagen](evidencias/sprint2.png)
 
