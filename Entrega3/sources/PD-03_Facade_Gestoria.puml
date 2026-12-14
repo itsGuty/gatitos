@@ -1,0 +1,19 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+class GenDocs {
+ + generarExportacionTabular(dataset: List<FacturaDTO>, formato: FormatoExportacion): FileStream
+ - seleccionarEstrategia(formato: FormatoExportacion): EstrategiaExportacion
+ + empaquetarMasivo(trimestre: Integer, anio: Integer): FileStream
+}
+class RBACGuard
+class GestoriaFac {
+ + exportarZIP(trimestre: Integer, anio: Integer): FileStream
+}
+class Storage {
+ + recuperarPDFsYGuardarZIP(trimestre: Integer, anio: Integer): FileStream
+}
+RBACGuard --> GestoriaFac
+GestoriaFac --> GenDocs : delega
+GenDocs --> Storage : archivos
+@enduml

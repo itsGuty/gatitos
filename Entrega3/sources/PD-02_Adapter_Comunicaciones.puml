@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+class GestorNotif
+interface INotifier {
+ + despacharMensaje(contacto: ContactoDTO, contenido: String): void
+}
+class NotifAdp {
+ + despacharMensaje(contacto: ContactoDTO, contenido: String): void
+ - seleccionarCanal(contacto: ContactoDTO): AdaptadorCanal
+}
+interface AdaptadorCanal {
+ + enviar(contacto: ContactoDTO, contenido: String): void
+}
+class EmailAdapter {
+ + enviar(contacto: ContactoDTO, contenido: String): void
+}
+class WhatsAppAdapter {
+ + enviar(contacto: ContactoDTO, contenido: String): void
+}
+class ProveedorEmail <<externo>> {
+ + enviarCorreo(destino: String, cuerpo: String)
+}
+class ProveedorWhatsApp <<externo>> {
+ + enviarWhatsApp(destino: String, mensaje: String)
+}
+GestorNotif --> INotifier
+NotifAdp ..|> INotifier
+NotifAdp --> AdaptadorCanal : selecciona
+EmailAdapter ..|> AdaptadorCanal
+WhatsAppAdapter ..|> AdaptadorCanal
+EmailAdapter --> ProveedorEmail : traduce
+WhatsAppAdapter --> ProveedorWhatsApp : traduce
+@enduml

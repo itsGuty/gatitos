@@ -1,0 +1,21 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+class GenDocs {
+ + generarExportacionTabular(dataset: List<FacturaDTO>, formato: FormatoExportacion): FileStream
+ - seleccionarEstrategia(formato: FormatoExportacion): EstrategiaExportacion
+ + empaquetarMasivo(trimestre: Integer, anio: Integer): FileStream
+}
+interface EstrategiaExportacion {
+ + exportar(dataset: List<FacturaDTO>): FileStream
+}
+class ExportadorExcel {
+ + exportar(dataset: List<FacturaDTO>): FileStream
+}
+class ExportadorCSV {
+ + exportar(dataset: List<FacturaDTO>): FileStream
+}
+GenDocs --> EstrategiaExportacion : delega
+ExportadorExcel ..|> EstrategiaExportacion
+ExportadorCSV ..|> EstrategiaExportacion
+@enduml
